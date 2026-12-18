@@ -1,0 +1,20 @@
+{
+ "r1_16k": {
+  "n_per_cell": [
+   80
+  ],
+  "n_models": 10
+ },
+ "r2_nonfic16k": {
+  "n_per_cell": [
+   48
+  ],
+  "n_models": 6
+ },
+ "r4_mt": {
+  "n_per_cell": [
+   72
+  ],
+  "n_models": 9
+ }
+}

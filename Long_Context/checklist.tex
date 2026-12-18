@@ -1,0 +1,87 @@
+% NeurIPS Paper Checklist
+
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The abstract and introduction claim that samplers whose candidate set stays small and stable keep coding agents and long-form writing working when temperature rises, while tail-admitting samplers collapse, and that the realized candidate set explains this. Each claim is backed by Figures~\ref{fig:teaser}--\ref{fig:tl} and Tables~\ref{tab:glance}--\ref{tab:swe}, and is scoped to temperatures above 1. The abstract states that at $T{=}1$ the truncation rules perform similarly, and Appendix~\ref{app:extra} reports the regimes where no sampler prevents degradation.
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Appendix~\ref{sec:limitations} covers LLM-judge limitations (and second-judge rescoring), model and harness coverage, statistical resolution, the artificiality of forced length, and implementation, and Appendix~\ref{app:extra} reports results at the default temperature, repetition penalties, context depth and other model families.
+
+\item {\bf Theory Assumptions and Proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (correct) proof?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: This paper is empirical and does not contain theoretical results or proofs.
+
+\item {\bf Experimental Result Reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:setup} specifies models, prompts, lengths, protocols, sampler settings, the loop and healthy definitions, and the judge rubric. Every wave was pre-registered before its outputs were read, and post-hoc summaries are labelled as such.
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results?
+    \item[] Answer: \answerYes{} Code and results are publicly available at \url{https://github.com/Hellisotherpeople/long-context-sampling}.
+    \item[] Justification: The repository releases the vLLM sampler logits processor, reference-equivalence tests, experiment drivers, analysis and figure-generation scripts (under \texttt{experiments\_cr/code/}), together with the result files, tables and figures (under \texttt{experiments\_cr/results/}, \texttt{tables/} and \texttt{figs/}). Raw generations are available on request because of their size.
+
+\item {\bf Experimental Setting/Details}
+    \item[] Question: Does the paper specify all the training and test details necessary to understand the results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All models are used off the shelf (bf16, and native MXFP4 for gpt-oss-120b) with no fine-tuning. Sampler hyperparameters, temperatures, lengths, prompts, seeds and the judge configuration are specified in Section~\ref{sec:setup}, Appendix~\ref{app:prompts}, and the released experiment-definition and analysis scripts in \texttt{experiments\_cr/code/}.
+
+\item {\bf Experiment Statistical Significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: We report bootstrap 95\% intervals over generations for judged quality and healthy rate, exact two-sided sign tests for paired SWE-bench comparisons, and per-cell sample sizes in every caption.
+
+\item {\bf Experiments Compute Resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources needed to reproduce the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Experiments ran on one node with eight NVIDIA H200 GPUs (vLLM 0.30). The camera-ready experiments used about \input{tables/cr_compute.tex} H200 GPU-hours (aggregated by \texttt{experiments\_cr/code/lcs/cr\_compute.py}), plus SWE-bench evaluation on CPU with Docker.
+
+\item {\bf Code Of Ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The research studies open-weight language models on fiction, non-fiction and software-engineering tasks. No human subjects and no personally identifying information are involved.
+
+\item {\bf Broader Impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The results help practitioners choose samplers for long and agentic generation and discourage evaluation practices that hide sampler failure modes. We see no direct negative impact beyond those of open-weight language models generally.
+
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible disclosure of data with personal or offensive content?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Generated outputs come from standard non-adversarial prompts on publicly released models. We release metrics and code, not new models.
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets used in the paper properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All models, datasets (SWE-bench Verified, LiveCodeBench) and software (vLLM, mini-swe-agent) are cited and used under their licenses.
+
+\item {\bf New Assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The repository releases a documented vLLM logits-processor suite with per-step candidate-set instrumentation, reference-equivalence tests verifying each existing sampler against its authors' reference implementation, experiment and analysis scripts, and result files (\texttt{README.md} and \texttt{experiments\_cr/code/README.md}).
+
+\item {\bf Crowdsourcing and Research with Human Subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper does not involve crowdsourcing or research with human subjects.
+
+\item {\bf Institutional Review Board (IRB) Approvals or Equivalent for Research with Human Subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals were obtained?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper does not involve research with human subjects.
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: LLMs are used as experimental subjects (the models studied) and as an evaluation instrument (gpt-oss-120b and GLM-4.5-Air as judges, Section~\ref{sec:setup} and Appendix~\ref{app:robust2}). AI assistance was used for implementation, experiment execution, analysis and drafting; the authors reviewed all of it.
+
+\end{enumerate}
