@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "long-context-sampling"
+version = "0.1.0"
+description = "Batched truncation samplers, per-step instrumentation, and evaluation suite for Long-Context Generation Is a Sampling Problem."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "LicenseRef-MITNC-1.0"}
+authors = [
+    {name = "Allen G. Roush"},
+    {name = "Nguyen Nhat Minh"},
+    {name = "Ravid Shwartz-Ziv"},
+    {name = "Judah Goldfeder"},
+    {name = "Sanjay Basu"},
+]
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "pandas>=2.1.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+vllm = [
+    "vllm>=0.6.0",
+]
+swe = [
+    "docker>=7.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["experiments_cr/code"]
+include = ["lcs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
